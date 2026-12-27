@@ -1,0 +1,9 @@
+# Mirror Moth — Batch C design brief
+
+Remember a little dance. Clear four rounds before the third miss. Start paused: **WATCH** already shows flash one. Either 0 or 1 advances a flash, even the last one. Count the highlighted beat (two through five per round), especially when a side repeats. At **REPEAT**, press 0 for left or 1 for right, in order. A green check marks an accepted key; a red cross marks a miss. A miss immediately restarts WATCH at beat one of the same dance. Cleared rounds stay banked. No clock pressure.
+
+* Moon garden: a patterned moth spreads luminous wings under a crescent. Read the golden wing with the white star. Stage: a pair of hanging lamps cast beams onto a striped floor. Read the open lens and pool of light. Both use a phase banner, beat marks and numbered controls. No pattern is displayed during recall.
+* Each seed draws fresh independent fair bits at each length; repeats and uniform rounds are legal. Exact recall or mnemonic grouping works; a player can also spend misses to revisit a forgotten suffix. There is no strategic choice of information or coded message. Unlike Witness Room's reliability calibration and Far Lanterns' changing partner code, it is the order of **literal** events that matters. Swap the first two beats of 011 to 101: identical counts and last light, opposite first answer. A generic sequence recorder suffices.
+* Diagnostic `reference` indexes the demonstrated prefix directly (perfect memory, privileged simulator data); `shortcut` uses just the last flash. Neither reads RGB, learns or searches. Run matched 128-start comparisons and the 48-start replay panel separately. Independent review, nearest-strategy comparisons, render inspection and human playtests pending. Prototype only.
+
+Original procedural shapes and bitmap letters; standard library and NumPy only.

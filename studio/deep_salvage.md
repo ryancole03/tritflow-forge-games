@@ -1,0 +1,17 @@
+# Deep Salvage · intermediate clock prototype
+
+Bring two crates to the surface on one tank. Read the air reserve against the detour to a refill and the extra time needed to arrest a loaded descent. Unlike Wind Loom, you change persistent vertical trim, not heading or sail angle: even coasting straight at a target can leave the sub sinking after pickup. Unlike Little Courier, the pickup changes future motion and the return journey spends the same nonrenewable reserve; a short outward trip may strand the load. Compare deepest first with a shallow two-stop dive. With one breath left just below the surface, identical vent commands can surface a balanced boat but drown a sinking one.
+
+## Pilot card
+
+0 Coast, 1 Left, 2 Right, 3 Flood (heavier), 4 Vent (lighter), 5 Grab at the current cell. Each command spends one air. Flood or vent changes trim one notch; each crate adds one heavy notch **before** movement. Each tick moves one row in the indicated direction unless level or blocked; horizontal motion can happen simultaneously. Hull ballast runs from −3 to +1 before cargo. Each plus gives nine air automatically, once. You can cross the surface early but get no refill. Surface anywhere with two crates to win; a last-breath landing or refill counts. Pause to practise or let the clock coast.
+
+Sonar uses a gridded trace, ring sight, boxed X echoes and segmented instruments. Reef uses a dotted water column, a crewed yellow sub, strapped chests and round air buoys. Both show net trim including cargo; zero holds depth. Check the grab cue when a crate and hull overlap. Two shelf sites flank the start. A middle wreck lies one to three rows below them, and a fourth wreck lies deeper still. One refill lies on an opening diagonal; another is below the middle wreck. Look for two crates close together: after touching the first refill you may want to cross over while sinking rather than pay for a long sideways trip between pickups. You can also grab on the rise to cancel lift.
+
+## Solvability and limits
+
+The reference checks whether a direct shelf-to-middle dive fits the tank. If not, it takes the opening refill and compares both shelves again. For middle depth D, diving, levelling twice, loading twice and returning takes 2D + 5 ticks before extra sideways steps. Each grab sinks a row; after the second, one more vent is needed just to level out.
+
+From the refill at depth 2, choose the shelf on the middle wreck's half of the board (either for column 5). It is at most six columns away and at most five from the wreck. With shelf depth S ≤ 8, the two legs allow S − 2 and D − S − 1 sideways moves during descent. So extra steps are at most (8 − S) + (6 − D + S). Total cost is at most D + 19 ≤ 29, covered by 20 starting breaths plus nine at tick two. The reference takes the cheaper leg pair, not necessarily this one.
+
+The test pilots use exact state and known mechanics, not RGB. `shortcut` aims deepest first; `cache_only` always takes the refill-side shelf then the middle. With the same left refill and middle wreck at (6, 10), moving the left shelf crate from (2, 8) to (0, 8) raises that trip from 28 to 30 ticks. Crossing to (10, 8) still costs 28. This tests a specific shortcut, not optimal play. Unit cases also cover trim, replay and recovery. Automated checks pending; not human tested, compared with remapped live policies or admitted. Original procedural art and lettering; Python standard library and NumPy only.
